@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Road Accident Prediction</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+        }
+
+        header {
+            text-align: center;
+            padding: 20px;
+            background-color: #333;
+            color: #fff;
+            position: relative;
+        }
+
+        .top-links {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            display: flex;
+            align-items: center;
+        }
+
+        .about-link,
+        .logout-link {
+            text-decoration: none;
+            color: #fff;
+            font-weight: bold;
+            margin-right: 20px;
+        }
+
+        h1 {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            margin: 0;
+            color: #fff; /* Set the color for the heading */
+        }
+
+        .login-container {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+        }
+
+        .login-link,
+        .sign-link,
+        .Contact-link {
+            text-decoration: none;
+            color: #fff;
+            font-weight: bold;
+            margin-left: 20px; /* Add some space between the links */
+        }
+
+        .Contact-link {
+            color: white; /* Set the color to white for the Contact link */
+        }
+
+        img {
+            width: 100%; /* Decrease the size of the image */
+            height: 100vh; /* Set the height to 50% of the viewport height */
+            display: block;
+            margin: -40px auto; /* Center the image */
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="top-links">
+            <a href="about" class="about-link">ABOUT</a>
+        </div>
+        <h1>Road Accident Prediction</h1>
+        <div class="login-container">
+            <a href="login" class="login-link">LOGIN</a>
+            <a href="sign" class="sign-link">REGISTER</a>
+            <a href="Contact" class="Contact-link">CONTACT</a>
+        </div> 
+    </header>
+    {% load static %}
+    <img src="{% static 'images/car.jpg' %}" alt="Road Accident Image">
+
+    <!-- Additional content or features can be added below the image -->
+
+</body>
+</html>

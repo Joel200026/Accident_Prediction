@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Accident Prediction Form</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f2f2f2;
+        }
+        
+        header {
+            background-color: #333;
+            color: #fff;
+            text-align: center;
+            padding: 20px 0;
+        }
+        
+        .container {
+            max-width: 800px;
+            margin: 20px auto;
+            padding: 0 20px;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        label {
+            display: block;
+            font-weight: bold;
+        }
+        
+        input[type="text"],
+        input[type="number"],
+        select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            box-sizing: border-box;
+        }
+        
+        input[type="button"] {
+            padding: 10px 20px;
+            background-color: #d9534f;
+            color: #fff;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        
+        input[type="button"]:hover {
+            background-color: #c9302c;
+        }
+        
+        .hidden {
+            display: none;
+        }
+
+        /* Navbar styling */
+        .navbar {
+            background-color: #333;
+            color: red; /* Text color */
+            padding: 10px 20px;
+            display: flex;
+            align-items: center;
+        }
+
+        .navbar-brand {
+            font-size: 24px;
+            font-weight: bold;
+            margin-right: auto;
+            padding-left: 20px;
+        }
+
+        .navbar-menu {
+            list-style-type: none;
+            padding: 0;
+            margin: 0;
+            display: flex;
+            align-items: center;
+            margin-left: auto; /* Move the navbar menu to the right */
+        }
+
+        .navbar-menu li {
+            margin-left: 20px;
+        }
+
+        .navbar-menu li a {
+            text-decoration: none;
+            color: inherit;
+        }
+    </style>
+</head>
+<body>
+    <div class="navbar">
+        <ul class="navbar-menu">
+            <li><a href="http://127.0.0.1:8000/Contact/">CONTACT</a></li>
+            <li><a href="http://127.0.0.1:8000/">LOGOUT</a></li>
+        </ul>
+    </div>
+    <div class="container">
+        <form id="accident-form">
+            {% csrf_token %}
+            <div class="form-group">
+                <h3><center>Accident Details</center></h3>
+                
+                <label for="junction-control">Junction Control:</label>
+                <select id="junction-control" name="junction-control" required>
+                    <option value="Give way">Give way or uncontrolled</option>
+                    <option value="Auto traffic signal">Auto traffic signal</option>
+                </select>
+
+                <label for="junction-details">Junction Details:</label>
+                <select id="junction-details" name="junction-details" required>
+                    <option value="T or staggered junction">T or staggered junction</option>
+                    <option value="Crossroads">Crossroads</option>
+                    <option value="Not a junction or within 20 metres">Not a junction or within 20 metres</option>
+                </select>
+                <label for="latitude">Latitude:</label>   
+                <input type="text" id="latitude" name="latitude" required>
+
+                <label for="light-conditions">Light Conditions:</label>
+                <select id="light-conditions" name="light-conditions" required>
+                    <option value="Daylight">Daylight</option>
+                    <option value="Darkness - lights lit">Darkness - lights lit</option>
+                </select>
+            
+                <label for="longitude">Longitude:</label>
+                <input type="text" id="longitude" name="longitude" required>
+
+                <label for="num-casualties">Number of Casualties:</label>
+                <input type="number" id="num-casualties" name="num-casualties" required>
+
+            
+                <label for="num-vehicles">Number of Vehicles:</label>
+                <input type="number" id="num-vehicles" name="num-vehicles" required>
+
+
+                <label for="road-surface-condition">Road Surface Condition:</label>
+                <select id="road-surface-condition" name="road-surface-condition" required>
+                    <option value="Dry">Dry</option>
+                    <option value="Wet or damp">Wet or damp</option>
+                    <option value="Frost or ice">Frost or ice</option>
+                    <option value="Snow">Snow</option>
+                </select>
+
+                <label for="road-type">Road Type:</label>
+                <select id="road-type" name="road-type" required>
+                    <option value="One way street">One way street</option>
+                    <option value="Single carriageway">Single carriageway</option>
+                    <option value="Dual carriageway">Dual carriageway</option>
+                </select>
+
+                <label for="speed-limit">Speed Limit:</label>
+                <input type="number" id="speed-limit" name="speed-limit" required>
+               
+                <label for="urban-rural-area">Urban or Rural Area:</label>
+                <input type="text" id="urban-rural-area" name="urban-rural-area" required>
+
+
+                <label for="weather-condition">Weather Condition:</label>
+                <select id="weather-condition" name="weather-condition" required>
+                    <option value="Fine no high winds">Fine no high winds</option>
+                    <option value="Other">Other</option>
+                    <option value="Raining no high winds">Raining no high winds</option>
+                    
+                </select>
+
+                <label for="vehicle-type">Vehicle Type:</label>
+                <select id="vehicle-type" name="vehicle-type" required>
+                    <option value="Car">Car</option>
+                    <option value="Taxi/Private hire car">Taxi/Private hire car</option>
+                    <option value="Motorcycle over 500cc">Motorcycle over 500cc</option>
+                    <option value="Van / Goods 3.5 tonnes mgw or under">Van / Goods 3.5 tonnes mgw or under</option>
+                </select>
+            </div>
+            
+            <div class="form-group">
+                <input type="button" value="Predict" onclick="predict()">
+            </div>
+        </form>
+        <div id="prediction-result" class="hidden"></div>
+    </div>
+</html>
